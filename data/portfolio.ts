@@ -102,6 +102,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "RESTful APIs",
       "Socket.IO",
       "Microservices",
+      "FastAPI",
       "JWT & OAuth",
       "Python",
     ],
@@ -151,39 +152,41 @@ export const PROJECTS: Project[] = [
   {
     slug: "muqayyim",
     index: "01",
-    tag: "FYP · AI MICROSERVICES",
+    tag: "FYP · FULL-STACK AI MICROSERVICES",
     title: "Muqayyim",
     subtitle: "AI Career Guidance Platform",
     summary:
-      "Microservices-based AI career platform covering CV parsing, skill-by-skill semantic matching with bge-small + FAISS, AI quizzes, and an adaptive voice mock interviewer.",
+      "Production microservices AI career platform with CV parsing, semantic matching across 49 IT roles (O*NET 31.0 + curated roles) using bge-small + FAISS, Gemini quizzes, and an adaptive voice mock interviewer.",
     overview:
-      "Muqayyim is my Final Year Project at COMSATS University Islamabad — a modular, microservices-driven platform designed to help students and graduates benchmark their real skills against industry roles and prepare through adaptive quizzes and voice interviews.",
+      "Muqayyim is my Final Year Project at COMSATS University Islamabad — a live, full-stack microservices platform built with Node.js, FastAPI, MongoDB Atlas, Gmail SMTP verification, and real AI pipelines to help students and graduates benchmark their skills against industry roles and prepare through adaptive quizzes and voice interviews.",
     problem:
       "Generic career portals rely on shallow keyword matching and static advice, leaving candidates unsure which exact skills are missing or how to practice realistic technical interviews.",
     approach:
-      "I architected the platform as independently deployable services: a CV parser and profile builder, a semantic career-matching engine powered by bge-small-en-v1.5 embeddings and a FAISS vector index, an LLM quiz and learning-path generator, and a separate adaptive voice mock interviewer service using speech-to-text.",
-    architecture: `[React + Vite Client] ──▶ [API Gateway / Node.js]
-                             ├──▶ [CV Parser & Profile Service] ──▶ [MongoDB]
-                             ├──▶ [Semantic Matcher: bge-small + FAISS Index]
-                             ├──▶ [Quiz & Learning Path Service: Gemini API]
-                             ├──▶ [Voice Mock Interviewer: Web Speech + LLM]
-                             └──▶ [Admin Panel: Monitoring & Versioned Weights]`,
+      "I architected the platform as four real microservices packaged in a Docker container on Vercel: an Express API Gateway, CoreServices (Node.js + MongoDB Atlas + Gmail SMTP auth), AIServices (FastAPI + spaCy CV parser + ONNX bge-small-en-v1.5 + FAISS across 49 IT roles and 294 embedded skills + Gemini quizzes and learning paths), and InterviewService (FastAPI + Web Speech API + Gemini adaptive interviewer).",
+    architecture: `[React + Vite Frontend (Vercel)] ──▶ [API Gateway (Express · Docker on Vercel)]
+                                       ├──▶ [CoreServices (Node.js)] ──▶ [MongoDB Atlas (core_db) + Gmail SMTP]
+                                       ├──▶ [AIServices (FastAPI)]   ──▶ [spaCy · bge-small ONNX · FAISS · O*NET 31.0 + 19 Curated Roles]
+                                       │                                 └──▶ [Gemini API: Quizzes & Learning Paths · ai_db]
+                                       └──▶ [InterviewService (FastAPI)] ──▶ [Web Speech + Gemini Adaptive Interviewer · interview_db]`,
     highlights: [
-      "Built an AI career guidance platform as a set of microservices covering CV parsing, a profile builder, and skill-based career matching.",
-      "Implemented skill-by-skill semantic career matching using bge-small-en-v1.5 embeddings and a FAISS index over structured role and skill data.",
-      "Developed AI-generated skill quizzes with a growing question bank and LLM-generated learning paths recommending courses and videos.",
-      "Built an adaptive voice mock interviewer as a separate microservice using speech-to-text and LLM-driven follow-up questions.",
-      "Created an admin panel with system monitoring and versioned configuration for scoring weights and interview settings.",
+      "Architected 4 microservices (API Gateway, CoreServices, AIServices, InterviewService) deployed live in Docker on Vercel backed by database-per-service MongoDB Atlas (core_db, ai_db, interview_db) and Gmail SMTP 6-digit email verification.",
+      "Implemented skill-by-skill semantic career matching using bge-small-en-v1.5 (384-dim ONNX) embeddings and a FAISS index across 49 active IT roles (30 O*NET 31.0 occupations + 19 curated modern IT roles, 294 embedded skills) with a benchmarked 0.73 similarity threshold.",
+      "Built automated PDF/DOCX CV parsing (PyPDF2, python-docx, spaCy) paired with a structured profile builder and CV generator.",
+      "Developed AI-generated skill verification quizzes (growing question bank + automated grading) and personalized Gemini learning paths recommending courses and videos.",
+      "Built a separate adaptive voice mock interviewer microservice (Web Speech API + Gemini follow-up questions) plus an Admin Panel for user management, system monitoring, and versioned scoring weights.",
     ],
     stack: [
       "React",
       "Vite",
       "Node.js",
-      "MongoDB",
+      "FastAPI",
+      "Python",
+      "MongoDB Atlas",
       "FAISS",
       "bge-small-en-v1.5",
+      "O*NET 31.0",
       "Gemini API",
-      "Web Speech API",
+      "Docker",
       "Microservices",
     ],
     screenshots: [
@@ -196,8 +199,9 @@ export const PROJECTS: Project[] = [
     ],
     hasCustomVisual: true,
     demoAccess: [
-      "Full-stack production deployment backed by real MongoDB Atlas, Gmail email verification, fastembed ONNX (bge-small-en-v1.5) + FAISS semantic matching, and Gemini LLM services.",
-      "Register with your email (6-digit verification code sent via Gmail SMTP) or sign in to test CV parsing, career matching, AI quizzes, learning paths, and mock interviews.",
+      "Live full-stack production app backed by MongoDB Atlas, Gmail SMTP verification, 49 IT roles (O*NET 31.0 + 19 curated roles), FAISS semantic matching, and Gemini AI.",
+      "Click 'Create one' to register with your email (6-digit code sent via Gmail) and test CV parsing, career matching, AI quizzes, learning paths, and mock interviews.",
+      "Note: Hosted on free scale-to-zero containers — the very first request after idle may take ~10 seconds to wake up.",
     ],
     links: {
       live: "https://muqayyim-opal.vercel.app",

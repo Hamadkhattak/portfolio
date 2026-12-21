@@ -250,7 +250,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         <section className="rounded-lg border border-[#00e5a0]/35 bg-[#00e5a0]/5 p-5">
           <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-[#00e5a0]">
             <Info className="h-4 w-4" />
-            <span>// LIVE_DEMO_ACCESS</span>
+            <span>{project.links.liveLabel === "Live App" ? "// LIVE_APP_ACCESS" : "// LIVE_DEMO_ACCESS"}</span>
           </div>
           <ul className="space-y-1.5 text-xs text-[#d4d4dc]">
             {project.demoAccess.map((line) => (
