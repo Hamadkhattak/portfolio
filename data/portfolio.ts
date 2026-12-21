@@ -186,9 +186,24 @@ export const PROJECTS: Project[] = [
       "Web Speech API",
       "Microservices",
     ],
-    screenshots: [],
+    screenshots: [
+      {
+        src: "/screenshots/muqayyim.png",
+        alt: "Muqayyim AI Career Guidance Platform screenshot",
+        label: "muqayyim-opal.vercel.app",
+        url: "https://muqayyim-opal.vercel.app",
+      },
+    ],
     hasCustomVisual: true,
-    links: {},
+    demoAccess: [
+      "Click 'Try as Job Seeker' on the login screen to explore CV parsing, FAISS career matches, quizzes, learning paths & mock interviews.",
+      "Click 'Try as Admin' to explore microservice health, AI usage metrics, and versioned scoring settings.",
+    ],
+    links: {
+      live: "https://muqayyim-opal.vercel.app",
+      liveLabel: "Live Demo",
+      github: "https://github.com/Irshad-ullah/Muqayyim",
+    },
     seoTitle: "Muqayyim — AI Career Guidance Platform (FYP)",
     seoDescription:
       "Case study of Muqayyim, a microservices AI career guidance platform using FAISS, bge-small embeddings, Gemini API, and an adaptive voice mock interviewer.",
