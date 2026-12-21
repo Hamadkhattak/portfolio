@@ -45,8 +45,9 @@ export default function HomePage() {
               </span>
             </div>
 
-            <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#f4f4f8] sm:text-5xl lg:text-[3.4rem] leading-[1.08]">
-              &gt; {SITE_CONFIG.name.toUpperCase().replace(" ", "_")}
+            <h1 className="font-mono text-2xl font-bold tracking-tight text-[#f4f4f8] sm:text-4xl lg:text-5xl leading-[1.12]">
+              <span className="text-[#00e5a0]">&gt;</span>{" "}
+              {SITE_CONFIG.name.toUpperCase().replace(" ", "_")}
               <span className="text-[#00e5a0] cursor-blink">_</span>
             </h1>
 
