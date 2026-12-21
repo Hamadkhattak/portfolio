@@ -196,13 +196,13 @@ export const PROJECTS: Project[] = [
     ],
     hasCustomVisual: true,
     demoAccess: [
-      "Click 'Try as Job Seeker' on the login screen to explore CV parsing, FAISS career matches, quizzes, learning paths & mock interviews.",
-      "Click 'Try as Admin' to explore microservice health, AI usage metrics, and versioned scoring settings.",
+      "Full-stack production deployment backed by real MongoDB Atlas, Gmail email verification, fastembed ONNX (bge-small-en-v1.5) + FAISS semantic matching, and Gemini LLM services.",
+      "Register with your email (6-digit verification code sent via Gmail SMTP) or sign in to test CV parsing, career matching, AI quizzes, learning paths, and mock interviews.",
     ],
     links: {
       live: "https://muqayyim-opal.vercel.app",
-      liveLabel: "Live Demo",
-      github: "https://github.com/Irshad-ullah/Muqayyim",
+      liveLabel: "Live App",
+      github: "https://github.com/Hamadkhattak/muqayyim",
     },
     seoTitle: "Muqayyim — AI Career Guidance Platform (FYP)",
     seoDescription:
